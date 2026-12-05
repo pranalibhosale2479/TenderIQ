@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TenderIQ · Tender intelligence</title>
+    <script defer src="/static/tenderiq/app.js"></script>
+    <style>
+      :root {
+        --ink: #152235;
+        --muted: #68788b;
+        --line: #e3e9ee;
+        --bg: #f5f7f8;
+        --teal: #127c74;
+        --mint: #e8f4f1;
+        --amber: #ae711b;
+        --red: #b44439;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.5 Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+      }
+      .shell {
+        max-width: 1280px;
+        margin: auto;
+        padding: 28px 36px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding: 4px 0 22px;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--teal);
+      }
+      .tag {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+      }
+      .intro {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin: 30px 0 22px;
+      }
+      .intro h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        margin: 4px 0 8px;
+      }
+      .intro p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .status {
+        border: 1px solid #c8dfd9;
+        background: var(--mint);
+        color: var(--teal);
+        padding: 7px 11px;
+        border-radius: 99px;
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 18px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 2px 5px #14293d08;
+      }
+      .card h2 {
+        margin: 0 0 14px;
+        font-size: 15px;
+      }
+      .drop {
+        border: 1px dashed #b7c6cd;
+        border-radius: 10px;
+        background: #fafcfc;
+        padding: 24px 14px;
+        text-align: center;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .drop strong {
+        display: block;
+        color: var(--ink);
+        margin: 8px 0;
+      }
+      .btn {
+        background: var(--teal);
+        color: #fff;
+        border: 0;
+        border-radius: 7px;
+        padding: 10px 14px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      .btn.alt {
+        background: white;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .files {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0;
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .alert {
+        background: #fff5e8;
+        border: 1px solid #f1ddb9;
+        color: #805315;
+        border-radius: 8px;
+        padding: 10px;
+        margin: 12px 0;
+        font-size: 12px;
+      }
+      .tabs {
+        display: flex;
+        gap: 18px;
+        border-bottom: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      .tabs button {
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        padding: 10px 0;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tabs button.active {
+        color: var(--teal);
+        border-color: var(--teal);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 18px 0;
+      }
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        background: #fbfcfc;
+      }
+      .stat strong {
+        display: block;
+        font-size: 20px;
+        color: var(--teal);
+      }
+      .stat span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 18px 0 10px;
+      }
+      .section-head h3 {
+        font-size: 14px;
+        margin: 0;
+      }
+      .count {
+        border-radius: 99px;
+        background: #eef2f4;
+        padding: 2px 8px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .table-wrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        min-width: 600px;
+      }
+      th {
+        text-align: left;
+        background: #f7f9fa;
+        color: #657589;
+        font-weight: 650;
+      }
+      th,
+      td {
+        padding: 10px 11px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .badge {
+        display: inline-block;
+        border-radius: 99px;
+        background: #eef2f4;
+        padding: 3px 7px;
+        font-size: 10px;
+        color: #586a7c;
+      }
+      .badge.good {
+        background: #e8f4f1;
+        color: #127c74;
+      }
+      .badge.warn {
+        background: #fff4e3;
+        color: #986212;
+      }
+      .source {
+        color: var(--teal);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .docrow {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 12px;
+      }
+      .empty {
+        padding: 38px 12px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .err {
+        color: var(--red);
+        margin: 10px 0;
+        font-size: 12px;
+      }
+      @media (max-width: 850px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .shell {
+          padding: 18px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          align-items: start;
+          gap: 12px;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

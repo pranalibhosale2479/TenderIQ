@@ -1,0 +1,18 @@
+{
+  "name": "tenderiq",
+  "version": "1.0.0",
+  "description": "Local Django REST + React dashboard for source-linked tender package extraction. Original source files are copied into `media/source/` and never edited. SQLite stores processed package results.",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild frontend/src/app.js --bundle --minify --outfile=frontend/static/tenderiq/app.js --format=iife"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
